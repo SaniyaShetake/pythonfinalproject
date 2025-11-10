@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height:70vh; background:#f4f6f8;">
+    <div class="p-4" style="background-color:#ffffff; border-radius:12px; box-shadow:0 4px 20px rgba(0,0,0,0.1); width:100%; max-width:450px;">
+        <h2 class="text-center mb-4" style="color:#1e3c72;">Adopt {{ pet.name }}</h2>
+        <form method="post">
+            <div class="mb-3">
+                <label for="name" class="form-label" style="color:#1e3c72; font-weight:500;">Your Name</label>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required
+                       class="form-control" style="background:#f8f9fa; border:1px solid #ccd0d5; color:#333;">
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label" style="color:#1e3c72; font-weight:500;">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required
+                       class="form-control" style="background:#f8f9fa; border:1px solid #ccd0d5; color:#333;">
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label" style="color:#1e3c72; font-weight:500;">Phone</label>
+                <input type="text" id="phone" name="phone" placeholder="Enter your phone number" required
+                       class="form-control" style="background:#f8f9fa; border:1px solid #ccd0d5; color:#333;">
+            </div>
+
+            <div class="mb-4">
+                <label for="address" class="form-label" style="color:#1e3c72; font-weight:500;">Address</label>
+                <textarea id="address" name="address" placeholder="Enter your address" required
+                          class="form-control" style="background:#f8f9fa; border:1px solid #ccd0d5; color:#333; resize:none;"></textarea>
+            </div>
+
+            <button type="submit" class="btn w-100" style="background-color:#1e3c72; color:#fff; font-weight:500;">
+                Submit Request
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

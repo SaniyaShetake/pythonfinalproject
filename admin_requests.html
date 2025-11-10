@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="background:#ffffff; min-height:100vh; padding:30px 20px;">
+    <h2 class="text-center mb-4" style="color:#1e3c72;">🐾 Adoption Requests</h2>
+
+    {% if requests %}
+    <div class="table-responsive" style="overflow-x:auto;">
+        <table class="table align-middle text-center" style="border:1px solid #ccd0d5; border-radius:12px; background:#f8f9fa;">
+            <thead style="background:#1e3c72; color:white;">
+                <tr>
+                    <th>Pet</th>
+                    <th>Requester</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                    <th>Date & Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for req in requests %}
+                <tr>
+                    <td>
+                        {{ req.pet_name }}<br>
+                        {% if req.pet_image %}
+                            <img src="{{ req.pet_image }}" width="80" style="border-radius:8px; margin-top:5px;">
+                        {% endif %}
+                    </td>
+                    <td>{{ req.name }}</td>
+                    <td>{{ req.email }}</td>
+                    <td>{{ req.phone }}</td>
+                    <td>{{ req.address }}</td>
+                    <td>
+                        <span class="badge 
+                            {% if req.status == 'Approved' %}bg-success
+                            {% elif req.status == 'Rejected' %}bg-danger
+                            {% else %}bg-secondary{% endif %}">
+                            {{ req.status }}
+                        </span>
+                    </td>
+                    <td>{{ req.date_time }}</td>
+                    <td>
+                        <a href="{{ url_for('approve_request', req_id=req.request_id) }}" class="btn btn-sm btn-success mb-1">✅ Approve</a>
+                        <a href="{{ url_for('reject_request', req_id=req.request_id) }}" class="btn btn-sm btn-danger mb-1">❌ Reject</a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p class="text-center" style="color:#333; margin-top:50px;">No adoption requests yet.</p>
+    {% endif %}
+</div>
+
+<style>
+.table th, .table td {
+    vertical-align: middle;
+    border-color: #dee2e6;
+}
+
+.table tbody tr:hover {
+    background-color: #e6f0ff;
+}
+
+.btn-sm {
+    font-size: 0.8rem;
+}
+</style>
+{% endblock %}

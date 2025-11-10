@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block content %}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+        background: #ffffff; /* White background */
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        color: #333;
+    }
+
+    h2 {
+        color: #1e3c72; /* Dark blue heading */
+        text-align: center;
+        margin: 30px 0;
+        font-weight: 600;
+    }
+
+    .pet-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+        padding: 0 20px 40px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .pet-card {
+        background-color: black; /* Dark blue card */
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: center;
+        padding-bottom: 15px;
+        border: 1px solid #1a2a5e;
+        transition: transform 0.3s, box-shadow 0.3s;
+        color: #ffffff; /* White text */
+    }
+
+    .pet-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+
+    .pet-card img {
+        width: 100%;
+        height: 200px;
+        object-fit: cover;
+        border-bottom: 1px solid #1a2a5e;
+    }
+
+    .pet-info h4 {
+        margin: 15px 0 5px 0;
+        color: #66b3ff; /* Light blue headings */
+        font-weight: 600;
+    }
+
+    .pet-info p {
+        margin: 5px 0 10px 0;
+        color: #cfd9ff; /* Lighter text */
+        font-weight: 500;
+        font-size: 0.9rem;
+    }
+
+    .pet-info a.btn {
+        background-color: #3366ff; /* Bright blue buttons */
+        color: #fff;
+        border-radius: 8px;
+        padding: 8px 15px;
+        font-weight: 500;
+        transition: background 0.3s, transform 0.2s;
+    }
+
+    .pet-info a.btn-info {
+        background-color: #1a4dff; /* Darker blue info button */
+    }
+
+    .pet-info a.btn:hover {
+        background-color: #1a4dff;
+        transform: scale(1.05);
+        text-decoration: none;
+    }
+
+    @media (max-width: 576px) {
+        .pet-card img {
+            height: 180px;
+        }
+    }
+</style>
+
+<h2>Available Pets</h2>
+
+<div class="pet-grid">
+    {% for pet in pets %}
+    <div class="pet-card">
+        <img src="{{ url_for('static', filename='adoptable/' ~ pet.image) }}" alt="{{ pet.name }}">
+        <div class="pet-info">
+            <h4>{{ pet.name }}</h4>
+           
+            <div class="d-flex gap-2 mt-3">
+                <a href="{{ url_for('adopt_pet', pet_id=pet.id) }}" class="btn btn-primary btn-sm flex-fill">Adopt</a>
+                <a href="{{ url_for('pet_details', pet_id=pet.id) }}" class="btn btn-info btn-sm flex-fill">Pet Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

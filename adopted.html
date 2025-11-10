@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="background:#ffffff; min-height:100vh; padding:30px 0;">
+    <h2 class="text-center my-4" style="color:#1e3c72;">Adopted Pets</h2>
+
+    <!-- Search Bar -->
+    <div class="d-flex justify-content-center mb-4">
+        <form method="get" action="{{ url_for('adopted_pets') }}" class="d-flex gap-2 flex-wrap">
+            <input type="text" name="q" placeholder="Search by name or ID..." value="{{ query }}"
+                   class="form-control" style="max-width:250px; border:1px solid #ccd0d5; background:#ffffff; color:#333;">
+            <button type="submit" class="btn" style="background:#1e3c72; color:#fff;">Search</button>
+            {% if query %}
+                <a href="{{ url_for('adopted_pets') }}" class="btn" style="background:#2a5298; color:#fff;">Clear</a>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if pets %}
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+            {% for pet in pets %}
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 shadow-sm" style="border:1px solid black; border-radius:12px; background:black; color:white; transition: transform 0.3s;">
+                    <img src="{{ pet.photo }}" class="card-img-top" alt="{{ pet.name }}"
+                         style="height:220px; object-fit:cover; border-bottom:1px solid black; transition: transform 0.3s;">
+                    <div class="card-body text-center">
+                        <h4 class="card-title" style="color:white;">{{ pet.name }}</h4>
+                        <p class="mb-1" style="color:white;"><b>Adopted By:</b> {{ pet.adopted_by }}</p>
+                        <p class="mb-1" style="color:white;"><b>Email:</b> {{ pet.email }}</p>
+                        <p class="mb-1" style="color:white;"><b>Phone:</b> {{ pet.phone if pet.phone != 'None' else 'N/A' }}</p>
+                        <p class="mb-1" style="color:white;"><b>Address:</b> {{ pet.address if pet.address else 'N/A' }}</p>
+                        <p class="mb-1" style="color:white;"><b>Date:</b> {{ pet.date if pet.date else 'N/A' }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <p class="text-center" style="color:#333; margin-top:50px;">No adopted pets found 🐕</p>
+    {% endif %}
+</div>
+
+<style>
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+}
+
+.card-body p {
+    color: white; /* make all card text white */
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.btn:hover {
+    opacity: 0.9;
+}
+</style>
+{% endblock %}

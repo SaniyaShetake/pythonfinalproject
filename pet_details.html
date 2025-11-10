@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ pet.name }} - Details</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light text-dark">
+
+<nav class="navbar navbar-dark bg-dark mb-4">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="{{ url_for('available_pets') }}">← Back to Available Pets</a>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="card shadow-lg p-4 mb-4">
+        <div class="row">
+            <div class="col-md-4 text-center">
+    {% if pet.id %}
+        <img src="{{ url_for('static', filename='adoptable/' ~ pet.id ~ '_adoptable_resized.jpg') }}" 
+             alt="{{ pet.name }}" class="img-fluid rounded">
+    {% else %}
+        <img src="{{ url_for('static', filename='default.png') }}" 
+             alt="No Image" class="img-fluid rounded">
+    {% endif %}
+</div>
+
+            <div class="col-md-8">
+                <h2>{{ pet.name }}</h2>
+                <p><strong>ID:</strong> {{ pet.id }}</p>
+                <p><strong>Age:</strong> {{ pet.age }}</p>
+                <p><strong>Gender:</strong> {{ pet.gender }}</p>
+                <p><strong>Size:</strong> {{ pet.size }}</p>
+                <p><strong>Species:</strong> {{ pet.species }}</p>
+                <p><strong>Coat:</strong> {{ pet.coat }}</p>
+                <p><strong>Status:</strong> {{ pet.status }}</p>
+                <p><strong>Organization ID:</strong> {{ pet.organization_id }}</p>
+                <p><strong>Published At:</strong> {{ pet.published_at }}</p>
+                <p><strong>Description:</strong> {{ pet.description }}</p>
+               
+            </div>
+        </div>
+
+        <hr>
+
+        <h4>Contact Information</h4>
+        <p><strong>Email:</strong> {{ pet.adoption_email or pet.contact.email }}</p>
+        <p><strong>Phone:</strong> {{ pet.adoption_phone or pet.contact.phone }}</p>
+        <p><strong>Address:</strong> {{ pet.adoption_address or pet.contact.address.address1 }}</p>
+
+        <hr>
+
+       
+
+        {% if pet.url %}
+            <a href="{{ pet.url }}" target="_blank" class="btn btn-primary mt-3">View on Official Page</a>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
